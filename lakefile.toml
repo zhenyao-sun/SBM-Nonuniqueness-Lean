@@ -1,0 +1,15 @@
+name = "sbm_nonuniqueness"
+defaultTargets = ["SBM"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[require]]
+name = "BrownianMotion"
+git = "https://github.com/RemyDegenne/brownian-motion.git"
+rev = "2e6eb4ac7f60141cf9fbad587ef77cfb5ea93029"
+
+[[lean_lib]]
+name = "SBM"
