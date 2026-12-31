@@ -7,6 +7,8 @@ authors:
   - family-names: Sun
     given-names: Zhenyao
 version: "1.0.0"
+doi: 10.5281/zenodo.25816651
+date-released: 2026-12-31
 license: MIT
 repository-code: "https://github.com/zhenyao-sun/SBM-Nonuniqueness-Lean"
 type: software
