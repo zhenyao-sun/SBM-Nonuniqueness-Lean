@@ -1,5 +1,7 @@
 # Pathwise Nonuniqueness among Nonnegative Solutions to the Density SPDE of Super-Brownian Motion in Lean
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25816651.svg)](https://doi.org/10.5281/zenodo.25816651)
+
 This repository contains a Lean formalization of the pathwise nonuniqueness result established in the following paper by Pei-Sen Li and Zhenyao Sun:
 
 > P.-S. Li and Z. Sun, *Pathwise nonuniqueness among nonnegative solutions to the density SPDE of super-Brownian motion*, [arXiv:2612.17220](https://arxiv.org/abs/2612.17220), 2026.
@@ -51,6 +53,8 @@ The theorem depends only on the standard Lean axioms `propext`, `Classical.choic
 ## Citation
 
 If you use or build upon the mathematical results, please cite the associated paper. If you use the Lean formalization, please also cite this repository and the relevant version.
+
+> P.-S. Li and Z. Sun, *Pathwise Nonuniqueness among Nonnegative Solutions to the Density SPDE of Super-Brownian Motion in Lean*, version 1.0.0, Zenodo, 2026. [https://doi.org/10.5281/zenodo.25816651](https://doi.org/10.5281/zenodo.25816651).
 
 ## License
 
