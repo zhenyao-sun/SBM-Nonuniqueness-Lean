@@ -1,17 +1,43 @@
-# Nonuniqueness for the one-dimensional stochastic heat equation
+# Pathwise Nonuniqueness among Nonnegative Solutions to the Density SPDE of Super-Brownian Motion in Lean
 
-This Lean 4 project formalizes failure of pathwise uniqueness for the stochastic heat equation on the real line with diffusion coefficient (1/2), square-root noise, and no immigration. The theorem `SBM.nonuniqueness` in [`SBM/Nonuniqueness.lean`](SBM/Nonuniqueness.lean) constructs two nonnegative predictable mild solutions from the tent profile `f(x) = max(1 - |x|, 0)`. They share a filtered probability space, white noise, and Walsh integral, and are not indistinguishable.
+This repository contains a Lean formalization of the pathwise nonuniqueness result established in the following paper by Pei-Sen Li and Zhenyao Sun:
 
-The theorem has no additional hypotheses. The solution definition specifies tempered paths, finite weighted supremum moments, and the mild stochastic convolution. The statement and these conventions are in [`SBM/Statement.lean`](SBM/Statement.lean).
+> P.-S. Li and Z. Sun, *Pathwise nonuniqueness among nonnegative solutions to the density SPDE of super-Brownian motion*, [arXiv:2612.17220](https://arxiv.org/abs/2612.17220), 2026.
 
-## Build and check the theorem
+The formalization was developed with substantial assistance from frontier large language models.
 
-Install [Elan](https://github.com/leanprover/elan) and Git, then run these commands from the repository root. Elan selects Lean 4.24.0 from `lean-toolchain`, and Lake resolves the exact dependency revisions recorded in `lake-manifest.json`. A fresh build needs access to fetch the dependencies.
+## Formalized result
+
+Consider the stochastic partial differential equation
+
+$$
+\partial_t u=\frac12\partial_{xx}u+\sqrt{u}\,\dot W,
+\qquad x\in\mathbb R,
+$$
+
+where $\dot W$ is a space-time white noise.
+
+For the initial condition
+
+$$
+u(0,x)=(1-|x|)_+,
+$$
+
+there exist two nonnegative predictable mild solutions defined on the same filtered probability space, driven by the same white noise, that are not indistinguishable.
+
+## Lean code
+
+The main theorem, `SBM.nonuniqueness`, is formalized in [`SBM/Nonuniqueness.lean`](SBM/Nonuniqueness.lean). The precise definitions and theorem statement are given in [`SBM/Statement.lean`](SBM/Statement.lean).
+
+The repository specifies its Lean toolchain and exact dependency revisions. To build the project, install [Elan](https://github.com/leanprover/elan) and Git, then run the following command from the repository root:
 
 ```sh
-lake env lean --version
 lake build
+```
 
+To check the main theorem and inspect its axiom dependencies, run:
+
+```sh
 check_dir=$(mktemp -d)
 check_file="$check_dir/Check.lean"
 printf '%s\n' 'import SBM.Nonuniqueness' '#check SBM.nonuniqueness' '#print axioms SBM.nonuniqueness' > "$check_file"
@@ -20,4 +46,12 @@ rm "$check_file"
 rmdir "$check_dir"
 ```
 
-The default Lake target builds the library exported by `SBM.lean`. Run `lake build +SBM.PointMassHeatPositiveBonusComparison` to build the supplemental module. The theorem depends on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
+The theorem depends only on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+## Citation
+
+If you use or build upon the mathematical results, please cite the associated paper. If you use the Lean formalization, please also cite this repository and the relevant version.
+
+## License
+
+The Lean code is released under the [MIT License](./LICENSE).
