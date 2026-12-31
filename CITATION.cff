@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this Lean formalization, please cite this repository and the relevant version."
+title: "Pathwise Nonuniqueness among Nonnegative Solutions to the Density SPDE of Super-Brownian Motion in Lean"
+authors:
+  - family-names: Li
+    given-names: Pei-Sen
+  - family-names: Sun
+    given-names: Zhenyao
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/zhenyao-sun/SBM-Nonuniqueness-Lean"
+type: software
